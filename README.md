@@ -63,12 +63,12 @@ needed. This does not discover or add new publications automatically.
 
 - Published papers: international journals (including accepted work) plus international conferences.
 - Domestic: all domestic presentations, including co-authored papers.
-- Review/revision: manuscripts in `pubgroup--review`.
+- Under consideration: submitted, under-review, and revision manuscripts in `pubgroup--review`; individual entries distinguish these statuses.
 - Patent applications: one per unique application number in the patent list.
 - Project totals and group counts also follow the project articles.
 
 Move a manuscript to the journal group when accepted and update its visible venue
-status. Optional article `data-status` values are `published`, `accepted`, `review`,
+status. Optional article `data-status` values are `published`, `accepted`, `submitted`, `review`,
 `revision`, `rejected`, or `withdrawn`; the last two are excluded from counts.
 These attributes override the group's default status but do not rewrite visible
 text or move articles. Generated regions use `metrics:*` comments; do not edit

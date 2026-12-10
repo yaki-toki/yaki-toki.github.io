@@ -55,6 +55,13 @@ class MetricsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.records(page(journals=paper(status='typo')))
 
+    def test_submitted_is_pending_and_closed_submissions_are_excluded(self):
+        source = page(review=paper('Submitted', status='submitted') + paper('Review', status='review') + paper('Rejected', status='rejected') + paper('Withdrawn', status='withdrawn'))
+        rendered, counts = m.render(source, CACHE)
+        self.assertEqual(counts['published'], 0)
+        self.assertEqual(counts['review'], 2)
+        self.assertIn('2 under consideration', rendered)
+
     def test_refresh_failure_keeps_cache_and_updates_content(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -98,7 +98,7 @@ def records(source):
                 group = group.parent
             kind = "domestic" if section_id == "domestic" else "conference" if group.has("pubgroup--conferences") else "journal"
             status = article.attrs.get("data-status", "review" if group.has("pubgroup--review") else "published")
-            if status not in {"published", "accepted", "review", "revision", "rejected", "withdrawn"}:
+            if status not in {"published", "accepted", "submitted", "review", "revision", "rejected", "withdrawn"}:
                 raise ValueError(f"Unknown publication status: {status}")
             if status in {"rejected", "withdrawn"}:
                 continue
@@ -106,7 +106,7 @@ def records(source):
             if key in seen:
                 raise ValueError(f"Duplicate paper: {title}")
             seen.add(key)
-            category = "review" if status in {"review", "revision"} else kind
+            category = "review" if status in {"submitted", "review", "revision"} else kind
             papers.append({"title": title, "year": int(year_text), "category": category})
     projects = one(doc.find(lambda n: n.attrs.get("id") == "projects"), "projects")
     counts = Counter(p["category"] for p in papers)
@@ -205,11 +205,11 @@ def paper_chart(papers, counts):
         svg.append(f'<text class="yr" text-anchor="middle" x="{x:g}" y="{baseline+22}">{year}</text>')
     svg.append('</svg>')
     legends = []
-    for key, ko, en in [("journal", "국제 저널", "Global journal"), ("conference", "국제학회", "International conf."), ("domestic", "국내학회", "Domestic conf."), ("review", "심사·수정 중", "Review / revision")]:
+    for key, ko, en in [("journal", "국제 저널", "Global journal"), ("conference", "국제학회", "International conf."), ("domestic", "국내학회", "Domestic conf."), ("review", "투고·심사 중", "Under consideration")]:
         legends.append(f'<li><svg viewBox="0 0 20 20" aria-hidden="true">{mark(key,10,10,"")}</svg><span data-l="ko">{ko} · {counts[key]}편</span><span data-l="en">{en} · {counts[key]}</span></li>')
     return f'''      <figure class="chart">
         <figcaption><span class="chart__title"><span data-l="en">Output by year</span><span data-l="ko">연도별 실적</span></span>
-          <span class="chart__sub"><span data-l="ko">국제 {counts['published']}편 · 국내 {counts['domestic']}편 · 심사·수정 중 {counts['review']}편</span><span data-l="en">{counts['published']} international · {counts['domestic']} domestic · {counts['review']} in review / revision</span></span></figcaption>
+          <span class="chart__sub"><span data-l="ko">국제 {counts['published']}편 · 국내 {counts['domestic']}편 · 투고·심사 중 {counts['review']}편</span><span data-l="en">{counts['published']} international · {counts['domestic']} domestic · {counts['review']} under consideration</span></span></figcaption>
         {''.join(svg)}
         <ul class="chart__legend">{''.join(legends)}</ul>
         <p class="project__note" data-l="ko">마크 1개 = 논문 1편. 사이트 목록에서 자동 집계합니다. 국제 실적은 게재 확정을 포함하며, 국내 발표는 제1저자·공저 논문을 모두 포함합니다.</p>
