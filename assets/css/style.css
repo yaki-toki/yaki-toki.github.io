@@ -669,6 +669,16 @@ details.abstract[open] > summary::before { content: "−"; }
 #education .entry__meta { flex-direction: row; align-items: baseline; margin-bottom: 1.25rem; }
 #education .timeline__title { font-size: 1.1rem; }
 
+/* Journal author biography */
+.author-bio { margin-top: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.author-bio__text { max-width: 85ch; margin: 0.8rem 0; color: var(--muted); font-size: 0.95rem; line-height: 1.8; overflow-wrap: anywhere; }
+.author-bio__download { display: inline-block; margin-top: 0.5rem; font-size: 0.8rem; }
+@media print {
+  .author-bio { margin-top: 4mm; padding: 3mm 0; break-inside: avoid; }
+  .author-bio__text { max-width: none; margin: 2mm 0 0; color: #344054; font-size: 8.5pt; line-height: 1.5; }
+  .author-bio__download { display: none; }
+}
+
 /* Footer */
 .printonly { display: none; }
 .footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); }
