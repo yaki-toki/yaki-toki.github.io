@@ -819,6 +819,31 @@
             <p class="entry__authors"><span class="me">J. Kim</span>, H. Seo, and H. Park</p>
             <p class="entry__venue"><b>IEEE Transactions on Circuits and Systems for Video Technology</b><span data-l="en"> — submitted</span><span data-l="ko"> — 제출 완료</span></p>
             <p class="project__note"><span data-l="en">Submitted 10 December 2026</span><span data-l="ko">제출일 2026.12.10</span></p>
+            <details class="abstract">
+              <summary><span data-l="en">Abstract</span><span data-l="ko">초록</span></summary>
+              <p class="abstract__body">
+                NWCC uses a weakly supervised anomaly detector's own scores to build a
+                normality-weighted context reference and adjust each snippet's anomaly logit.
+                Shared sums exclude each target and its contiguous copies from the reference,
+                keeping global aggregation linear in chunk length. Across all eight UCF-Crime
+                and XD-Violence validation recordings with a full 4,096-snippet chunk, shared
+                sums reduce median feature-to-logit time by 9.9% versus dense NWCC while
+                preserving the top-ranked tenth of frames. Median overhead over bare UR-DMU
+                is 5.0%. In a post-hoc evaluation of six UBnormal models, enabling the correction
+                at the same checkpoints raises mean precision at that selection budget from
+                65.15% to 68.67%, with most of the gain coming from one model. Ranking endpoint
+                snippets last with correction disabled reaches 70.85%. The pre-specified
+                localization test, accounting for variation across videos and training runs,
+                finds no clear advantage over the base detector or the training-only variant.
+                Same-checkpoint precision changes little on UCF-Crime and XD-Violence.
+              </p>
+            </details>
+            <div class="results">
+              <span class="result"><b>−9.9%</b> median feature-to-logit time · vs dense NWCC, 8 recordings</span>
+              <span class="result"><b>+5.0%</b> median overhead · vs bare UR-DMU</span>
+              <span class="result">UBnormal precision <b>65.15% → 68.67%</b> · post-hoc, 6 models</span>
+              <span class="result">Pre-specified localization test · <b>no clear advantage</b></span>
+            </div>
           </div>
         </article>
 
@@ -863,6 +888,34 @@
             <p class="entry__authors"><span class="me">J. Kim</span>, S. Park, and H. Park</p>
             <p class="entry__venue"><b>IEEE Transactions on Consumer Electronics</b><span data-l="en"> — under review</span><span data-l="ko"> — 심사 중</span></p>
             <p class="project__note"><span data-l="en">Submitted 24 November 2026</span><span data-l="ko">제출일 2026.11.24</span></p>
+            <details class="abstract">
+              <summary><span data-l="en">Abstract</span><span data-l="ko">초록</span></summary>
+              <p class="abstract__body">
+                SHAPE-Fi reconstructs relative 3D joint configuration and room-referenced
+                pelvis position from recorded WiFi CSI. Its 4.02-million-parameter architecture
+                compares symmetric sharing of sanitized-phase features across both prediction
+                heads with asymmetric sharing that supplies them to the pelvis head and uses
+                composite features for posture. On six held-out MM-Fi participants and 47,466
+                common frames, SHAPE-Fi-A achieves 218.20 mm absolute MPJPE and 167.51 mm pelvis
+                error, reductions of 13.79 and 15.69 mm versus RePos, while PA-MPJPE increases
+                by 3.95 mm. Absolute MPJPE and pelvis error are both lower for four of six
+                participants; most of the mean reduction is attributable to seed 1. On 90
+                recordings with nonzero annotated lateral pelvis range, range MAE is 155.26 mm
+                versus 205.81 mm for RePos. Both variants improve this measure in all six
+                participant means but overestimate range when the annotated range is zero.
+                Within enrolled sessions, SHAPE-Fi-A lowers absolute MPJPE by 6.82 mm relative
+                to a stored mean pose in the most active third, improving 22 of 30 participants.
+                Median CPU processing takes 7.27 ms per window, but the required 1.4 s of future
+                CSI limits use to delayed or post-session analysis.
+              </p>
+            </details>
+            <div class="results">
+              <span class="result">Absolute MPJPE <b>218.20 mm</b> · 6 held-out participants</span>
+              <span class="result">Pelvis error <b>167.51 mm</b> · −15.69 mm vs RePos</span>
+              <span class="result">PA-MPJPE <b>+3.95 mm</b> · trade-off vs RePos</span>
+              <span class="result">Lateral range MAE <b>155.26 vs 205.81 mm</b> · 90 nonzero-range recordings</span>
+              <span class="result">CPU <b>7.27 ms/window</b> median · requires <b>1.4 s future CSI</b></span>
+            </div>
           </div>
         </article>
 
